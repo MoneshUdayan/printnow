@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Location Restriction</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+
+  <style>
+    body {
+      background-color: #f8f9fa;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    .restriction-container {
+      max-width: 600px;
+      margin: 100px auto;
+      background-color: #fff;
+      border-radius: 20px;
+      padding: 40px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      text-align: center;
+    }
+
+    .restriction-icon {
+      font-size: 4rem;
+      color: #dc3545;
+      margin-bottom: 20px;
+    }
+
+    .restriction-heading {
+      font-size: 2rem;
+      font-weight: bold;
+      color: #007c91;
+      margin-bottom: 10px;
+    }
+
+    .restriction-text {
+      font-size: 1rem;
+      color: #555;
+      margin-bottom: 30px;
+    }
+
+    .btn-custom {
+      background-color: #007c91;
+      color: white;
+      border-radius: 10px;
+      padding: 10px 25px;
+      font-weight: 500;
+    }
+
+    .btn-custom:hover {
+      background-color: #005d70;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <div th:replace="fragments/navbar :: navbar"></div>
+
+  <!-- Main Message Box -->
+  <div class="restriction-container">
+    <div class="restriction-icon">
+      <i class="bi bi-geo-alt-slash-fill"></i>
+    </div>
+    <h2 class="restriction-heading">We're Sorry</h2>
+    <p class="restriction-text">
+      Our printing service is currently available only within Chennai city limits. <br>
+      Please enable your location or check back later when service expands.
+    </p>
+    <a href="/" class="btn btn-custom">Go Back to Home</a>
+  </div>
+
+</body>
+</html>

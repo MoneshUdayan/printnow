@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard - All Orders</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <style>
+    body {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      min-height: 100vh;
+    }
+
+    .admin-container {
+      max-width: 1200px;
+      margin: 20px auto;
+      background-color: #ffffff;
+      border-radius: 15px;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+    }
+
+    .admin-header {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 30px;
+      text-align: center;
+    }
+
+    .admin-header h1 {
+      margin: 0;
+      font-weight: 600;
+      font-size: 2.5rem;
+    }
+
+    .admin-header p {
+      margin: 10px 0 0 0;
+      opacity: 0.9;
+      font-size: 1.1rem;
+    }
+
+    .stats-row {
+      background-color: #f8f9fa;
+      padding: 20px;
+      border-bottom: 1px solid #e9ecef;
+    }
+
+    .stat-card {
+      text-align: center;
+      padding: 20px;
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      margin-bottom: 15px;
+    }
+
+    .stat-card h3 {
+      color: #667eea;
+      font-size: 2rem;
+      margin-bottom: 5px;
+    }
+
+    .stat-card p {
+      color: #6c757d;
+      margin: 0;
+      font-weight: 500;
+    }
+
+    .orders-section {
+      padding: 30px;
+    }
+
+    .table-container {
+      background: white;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    .table {
+      margin: 0;
+    }
+
+    .table thead th {
+      background-color: #667eea;
+      color: white;
+      border: none;
+      padding: 15px;
+      font-weight: 600;
+    }
+
+    .table tbody td {
+      padding: 15px;
+      vertical-align: middle;
+      border-bottom: 1px solid #e9ecef;
+    }
+
+    .table tbody tr:hover {
+      background-color: #f8f9fa;
+    }
+
+    .order-status {
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+
+    .status-pending {
+      background-color: #fff3cd;
+      color: #856404;
+    }
+
+    .status-processing {
+      background-color: #cce5ff;
+      color: #004085;
+    }
+
+    .status-completed {
+      background-color: #d4edda;
+      color: #155724;
+    }
+
+    .btn-action {
+      padding: 5px 10px;
+      border-radius: 5px;
+      text-decoration: none;
+      font-size: 0.85rem;
+      margin: 2px;
+    }
+
+    .btn-view {
+      background-color: #667eea;
+      color: white;
+    }
+
+    .btn-edit {
+      background-color: #28a745;
+      color: white;
+    }
+
+    .btn-delete {
+      background-color: #dc3545;
+      color: white;
+    }
+
+    .no-orders {
+      text-align: center;
+      padding: 50px;
+      color: #6c757d;
+    }
+
+    .no-orders i {
+      font-size: 4rem;
+      margin-bottom: 20px;
+      opacity: 0.5;
+    }
+
+    @media (max-width: 768px) {
+      .admin-container {
+        margin: 10px;
+      }
+      
+      .admin-header h1 {
+        font-size: 2rem;
+      }
+      
+      .table-responsive {
+        font-size: 0.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="admin-container">
+    <!-- Header -->
+    <div class="admin-header">
+      <h1><i class="fas fa-tachometer-alt me-3"></i>Admin Dashboard</h1>
+      <p>Manage and monitor all print orders</p>
+    </div>
+
+    <!-- Statistics -->
+    <div class="stats-row">
+      <div class="row">
+        <div class="col-md-3">
+          <div class="stat-card">
+            <h3 th:text="${orders != null ? orders.size() : 0}">0</h3>
+            <p>Total Orders</p>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="stat-card">
+            <h3 th:text="${orders != null ? orders.stream().filter(o -> o.getUser() != null).count() : 0}">0</h3>
+            <p>Active Users</p>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="stat-card">
+            <h3 th:text="${orders != null ? orders.stream().filter(o -> 'A4'.equals(o.getPaperSize())).count() : 0}">0</h3>
+            <p>A4 Orders</p>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="stat-card">
+            <h3 th:text="${orders != null ? orders.stream().filter(o -> 'color'.equals(o.getColor())).count() : 0}">0</h3>
+            <p>Color Orders</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Orders Section -->
+    <div class="orders-section">
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2><i class="fas fa-list me-2"></i>All Orders</h2>
+        <a href="/logout" class="btn btn-outline-danger">
+          <i class="fas fa-sign-out-alt me-2"></i>Logout
+        </a>
+      </div>
+
+      <div class="table-container">
+        <div th:if="${orders != null and !orders.empty}" class="table-responsive">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Order ID</th>
+                <th>Customer</th>
+                <th>Contact Info</th>
+                <th>Order Details</th>
+                <th>File</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr th:each="order : ${orders}">
+                <td>
+                  <strong th:text="${order.id}">#123</strong>
+                </td>
+                <td>
+                  <div>
+                    <strong th:text="${order.name}">John Doe</strong><br>
+                    <small th:text="${order.user != null ? order.user.getEmail() : 'N/A'}" class="text-muted">john@example.com</small>
+                  </div>
+                </td>
+                <td>
+                  <div>
+                    <i class="fas fa-phone me-1"></i>
+                    <span th:text="${order.phoneNo}">+1234567890</span><br>
+                    <i class="fas fa-map-marker-alt me-1"></i>
+                    <small th:text="${order.address}" class="text-muted">123 Main St</small>
+                  </div>
+                </td>
+                <td>
+                  <div>
+                    <strong th:text="${order.paperSize} + ' - ' + ${order.quality}">A4 - Best</strong><br>
+                    <small>
+                      <span th:text="${order.copies} + ' copies'">1 copy</span> | 
+                      <span th:text="${order.color}">Color</span> | 
+                      <span th:text="${order.layout}">Portrait</span>
+                    </small><br>
+                    <small th:if="${order.description}" th:text="${order.description}" class="text-muted"></small>
+                  </div>
+                </td>
+                <td>
+                  <div th:if="${order.filePath}">
+                    <i class="fas fa-download"></i>
+                    <a th:href="@{'/uploads/' + ${order.filePath != null ? order.filePath.split('/')[order.filePath.split('/').length-1] : ''}}" target="_blank" download>
+                      Download File
+                    </a>
+                  </div>
+                  <div th:unless="${order.filePath}">
+                    <span class="text-muted">No file</span>
+                  </div>
+                </td>
+                <td>
+                  <span th:if="${order.status == 'Pending'}" class="order-status status-pending">Pending</span>
+                  <span th:if="${order.status == 'Completed'}" class="order-status status-completed">Completed</span>
+                </td>
+                <td>
+                  <a href="#" class="btn-action btn-view">
+                    <i class="fas fa-eye"></i> View
+                  </a>
+                  <a href="#" class="btn-action btn-edit">
+                    <i class="fas fa-edit"></i> Edit
+                  </a>
+                  <a href="#" class="btn-action btn-delete">
+                    <i class="fas fa-trash"></i> Delete
+                  </a>
+                  <form th:if="${order.status == 'Pending'}" th:action="@{/admin/complete-order}" method="post" style="display:inline;">
+                    <input type="hidden" name="orderId" th:value="${order.id}" />
+                    <button type="submit" class="btn btn-success btn-sm ms-2">Mark as Completed</button>
+                  </form>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- No Orders Message -->
+        <div th:if="${orders == null or orders.empty}" class="no-orders">
+          <i class="fas fa-inbox"></i>
+          <h3>No Orders Found</h3>
+          <p>There are currently no orders in the system.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

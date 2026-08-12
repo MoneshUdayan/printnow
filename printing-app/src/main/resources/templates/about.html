@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>About Us - PrintNow</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+
+  <style>
+    body {
+      background-color: #fdfdfd;
+      font-family: 'Segoe UI', sans-serif;
+      color: #333;
+    }
+
+    .about-section {
+      background: linear-gradient(135deg, #00c8dc, #007c91);
+      color: white;
+      padding: 80px 20px;
+      text-align: center;
+      border-bottom-left-radius: 50px;
+      border-bottom-right-radius: 50px;
+    }
+
+    .about-section h2 {
+      font-size: 3rem;
+      font-weight: bold;
+      margin-bottom: 20px;
+    }
+
+    .about-section p {
+      font-size: 1.2rem;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .features {
+      padding: 80px 0;
+    }
+
+    .feature-box {
+      background-color: #ffffff;
+      border-radius: 20px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+      padding: 40px 30px;
+      transition: all 0.3s ease;
+      height: 100%;
+    }
+
+    .feature-box:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+    }
+
+    .feature-icon {
+      font-size: 2.5rem;
+      color: #00c8dc;
+      margin-bottom: 20px;
+    }
+
+    .feature-box h5 {
+      font-weight: bold;
+      margin-bottom: 15px;
+    }
+
+    .feature-box p {
+      font-size: 1rem;
+      color: #555;
+    }
+
+    .disabled-link {
+      pointer-events: none;
+      opacity: 0.6;
+    }
+
+    .alert-custom {
+      position: fixed;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 1050;
+      max-width: 600px;
+      width: 90%;
+    }
+  </style>
+
+  <script>
+    window.onload = function () {
+      showNotice();
+    };
+
+    function showNotice() {
+      showAlert("Location access denied. Turn on location to order");
+      disableOrderLink();
+    }
+
+    function showAlert(message) {
+      const alertBox = document.createElement("div");
+      alertBox.className = "alert alert-warning alert-dismissible fade show alert-custom text-center";
+      alertBox.role = "alert";
+      alertBox.innerHTML = `
+        <strong>Notice:</strong> ${message}
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+      `;
+      document.body.appendChild(alertBox);
+    }
+
+    function disableOrderLink() {
+      const link = document.getElementById("order-link");
+      if (link) {
+        link.classList.add("disabled-link");
+        link.setAttribute("title", "Ordering is only available within Chennai.");
+      }
+    }
+  </script>
+</head>
+<body>
+
+  <!-- Navbar Fragment -->
+  <div th:replace="fragments/navbar :: navbar"></div>
+
+  <!-- About Banner -->
+  <section class="about-section">
+    <div class="container">
+      <h2>About PrintNow</h2>
+      <p>PrintNow is a location-based document printing and delivery service. If you're in Chennai, we make printing easy by delivering your prints directly to your doorstep.</p>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="features">
+    <div class="container">
+      <div class="row g-5 text-center">
+        <div class="col-md-4">
+          <div class="feature-box">
+            <div class="feature-icon"><i class="bi bi-geo-alt-fill"></i></div>
+            <h5>Location Based</h5>
+            <p>Our services are location-aware — we deliver only to Chennai. Turn on your location to enable seamless access.</p>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="feature-box">
+            <div class="feature-icon"><i class="bi bi-printer-fill"></i></div>
+            <h5>Instant Print</h5>
+            <p>Upload your document and get it printed within minutes. We ensure quality and speed with every order.</p>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="feature-box">
+            <div class="feature-icon"><i class="bi bi-truck"></i></div>
+            <h5>Fast Delivery</h5>
+            <p>Our team delivers your documents swiftly across Chennai with live location tracking and real-time updates.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

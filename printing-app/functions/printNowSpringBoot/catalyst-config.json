@@ -1,0 +1,11 @@
+{
+	"deployment": {
+		"name": "printNowSpringBoot",
+		"stack": "java17",
+		"type": "advancedio",
+		"env_variables": {}
+	},
+	"execution": {
+		"main": "PrintNowSpringBootFunction"
+	}
+}

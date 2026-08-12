@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Contact Us</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+
+  <style>
+    body {
+      background-color: #fdfdfd;
+      color: #333;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    .contact-section {
+      padding: 80px 20px;
+    }
+
+    .contact-info,
+    .contact-form {
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 40px 30px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+    }
+
+    .icon {
+      width: 28px;
+      margin-right: 15px;
+      opacity: 0.8;
+    }
+
+    .contact-info h5 {
+      margin-bottom: 5px;
+      font-weight: 600;
+    }
+
+    .form-control {
+      background-color: #fff;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      padding: 12px;
+    }
+
+    .form-control:focus {
+      border-color: #00c8dc;
+      box-shadow: 0 0 0 0.2rem rgba(0,200,220,.25);
+    }
+
+    .btn-primary {
+      background-color: #00c8dc;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 25px;
+    }
+
+    .btn-primary:hover {
+      background-color: #00aabb;
+    }
+
+    .text-secondary {
+      color: #666 !important;
+    }
+
+    @media (max-width: 767px) {
+      .contact-info,
+      .contact-form {
+        margin-bottom: 30px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Replace with appropriate navbar fragment -->
+  <div th:replace="fragments/navbar1 :: navbar1"></div>
+
+  <div class="container contact-section">
+    <h2 class="text-center mb-4">Contact Us</h2>
+    <p class="text-center text-secondary mb-5">Feel free to reach out to us with any queries, suggestions, or feedback. We’re here to help you!</p>
+
+    <div class="row g-5">
+      <!-- Contact Info -->
+      <div class="col-md-5 contact-info">
+        <div class="d-flex align-items-start mb-4">
+          <img src="https://img.icons8.com/ios-filled/50/00c8dc/home.png" class="icon" alt="Address Icon">
+          <div>
+            <h5>Address</h5>
+            <p>4671 Sugar Camp Road,<br>Ramapuram, Chennai, 55060</p>
+          </div>
+        </div>
+
+        <div class="d-flex align-items-start mb-4">
+          <img src="https://img.icons8.com/ios-filled/50/00c8dc/phone.png" class="icon" alt="Phone Icon">
+          <div>
+            <h5>Phone</h5>
+            <p>571-457-2321</p>
+          </div>
+        </div>
+
+        <div class="d-flex align-items-start">
+          <img src="https://img.icons8.com/ios-filled/50/00c8dc/email.png" class="icon" alt="Email Icon">
+          <div>
+            <h5>Email</h5>
+            <p>printnow@gmail.com</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contact Form -->
+      <div class="col-md-7 contact-form">
+        <h4 class="mb-4">Send Message</h4>
+        <form th:action="@{/send-message1}" th:object="${contact}" method="post">
+          <div class="mb-3">
+            <input type="text" name="name" class="form-control" placeholder="Full Name" required>
+          </div>
+          <div class="mb-3">
+            <input type="email" name="email" class="form-control" placeholder="Email" required>
+          </div>
+          <div class="mb-3">
+            <textarea name="message" rows="5" class="form-control" placeholder="Type your Message..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">Send</button>
+        </form>
+        <p th:text="${msg}" class="text-success mt-3"></p>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

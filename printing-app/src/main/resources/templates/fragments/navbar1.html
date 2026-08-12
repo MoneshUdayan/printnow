@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Navbar1 - PrintNow</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <style>
+    .navbar-simple {
+      background-color: #ffffff;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.06);
+      padding: 0.75rem 1rem;
+    }
+
+    .navbar-brand {
+      font-weight: 600;
+      color: #007c91 !important;
+    }
+
+    .nav-link {
+      color: #333 !important;
+      font-weight: 500;
+      padding: 8px 14px;
+      transition: background-color 0.2s ease-in-out;
+      border-radius: 5px;
+    }
+
+    .nav-link:hover {
+      background-color: #f1f1f1;
+    }
+
+    .auth-btn {
+      margin-left: 10px;
+    }
+
+    .navbar-toggler {
+      border: none;
+    }
+  </style>
+</head>
+
+<body>
+<nav th:fragment="navbar1" class="navbar navbar-expand-lg navbar-simple">
+  <div class="container">
+    <a class="navbar-brand" href="/">PrintNow</a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+            data-bs-target="#navbar1Collapse" aria-controls="navbar1Collapse"
+            aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse justify-content-between" id="navbar1Collapse">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item"><a class="nav-link" href="/about1">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="/contact1">Contact</a></li>
+
+        <!-- Order Link (conditional) -->
+        <li class="nav-item" th:if="${session.loggedInUser != null}">
+          <a class="nav-link" href="/Order" id="order-link" title="Order Now">Order</a>
+        </li>
+        <li class="nav-item" th:if="${session.loggedInUser == null}">
+          <a class="nav-link" href="/pop" id="order-link" title="Login to order">Order</a>
+        </li>
+        
+        <!-- Admin Link (for admin users only) -->
+        <li class="nav-item" th:if="${session.loggedInUser != null and session.loggedInUser.role == 'admin'}">
+          <a class="nav-link" href="/admin/user-orders" id="admin-link" title="User Orders Dashboard">
+            <i class="fas fa-tachometer-alt"></i> Admin
+          </a>
+        </li>
+      </ul>
+
+      <ul class="navbar-nav">
+        <li class="nav-item" th:if="${session.loggedInUser == null}">
+          <a class="nav-link auth-btn" href="/login1">Sign In</a>
+        </li>
+        <li class="nav-item" th:if="${session.loggedInUser == null}">
+          <a class="nav-link auth-btn" href="/signup1">Sign Up</a>
+        </li>
+        <li class="nav-item" th:if="${session.loggedInUser != null}">
+          <a class="nav-link auth-btn" href="/logout1">Logout</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

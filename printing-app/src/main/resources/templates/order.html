@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Place Order</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+  <style>
+    body {
+      background: linear-gradient(to right, #e0f7fa, #f0f4f7);
+      font-family: 'Segoe UI', sans-serif;
+      min-height: 100vh;
+    }
+
+    .order-container {
+      max-width: 700px;
+      margin: 60px auto;
+      background-color: #ffffff;
+      border-radius: 15px;
+      padding: 40px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+    }
+
+    h2 {
+      text-align: center;
+      color: #007c91;
+      font-weight: 600;
+      margin-bottom: 30px;
+    }
+
+    label {
+      font-weight: 500;
+      color: #333;
+    }
+
+    .btn-primary {
+      background-color: #007c91;
+      border: none;
+      padding: 10px 25px;
+      font-weight: 500;
+      border-radius: 8px;
+    }
+
+    .btn-primary:hover {
+      background-color: #005f6b;
+    }
+
+    @media (max-width: 576px) {
+      .order-container {
+        margin: 30px 15px;
+        padding: 30px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <div th:replace="fragments/navbar1 :: navbar1"></div>
+
+  <!-- Order Form -->
+  <div class="order-container">
+    <h2>Order Your Print</h2>
+    <form th:action="@{/submitOrder}" method="post" enctype="multipart/form-data">
+      
+      <div class="mb-3">
+        <label for="name">Full Name</label>
+        <input type="text" name="name" class="form-control" placeholder="Enter your name" required>
+      </div>
+
+      <div class="mb-3">
+        <label for="address">Address</label>
+        <textarea name="address" class="form-control" rows="2" placeholder="Enter your address" required></textarea>
+      </div>
+
+      <div class="mb-3">
+        <label for="phoneNo">Phone Number</label>
+        <input type="tel" name="phoneNo" class="form-control" pattern="[0-9]{10}" placeholder="Enter your phone number" required />
+      </div>
+
+      <div class="mb-3">
+        <label for="paperSize">Paper Size</label>
+        <select name="paperSize" class="form-select" required>
+          <option value="A4">A4</option>
+          <option value="A3">A3</option>
+          <option value="A2">A2</option>
+        </select>
+      </div>
+
+      <div class="mb-3">
+        <label for="quality">Quality</label>
+        <select name="quality" class="form-select" required>
+          <option value="Best">Best</option>
+          <option value="Average">Average</option>
+        </select>
+      </div>
+	  <div class="mb-3">
+	          <label for="copies">Copies</label>
+	          <input type="number" name="copies" class="form-control" min="1" value="1" required>
+	        </div>
+
+	        <div class="mb-3">
+	          <label for="layout">Layout</label>
+	          <select name="layout" class="form-select" required>
+	            <option value="portrait">Portrait</option>
+	            <option value="landscape">Landscape</option>
+	          </select>
+	        </div>
+
+	        <div class="mb-3">
+	          <label for="color">Color</label>
+	          <select name="color" class="form-select" required>
+	            <option value="bw">Black and white</option>
+	            <option value="color">Color</option>
+	          </select>
+	        </div>
+
+      <div class="mb-3">
+        <label for="description">Description</label>
+        <textarea name="description" class="form-control" rows="3" placeholder="Enter description or notes (optional)"></textarea>
+      </div>
+
+      <div class="mb-3">
+        <label for="file">Upload File</label>
+        <input type="file" name="file" class="form-control" required>
+      </div>
+
+      <div class="d-grid mt-4">
+        <button type="submit" class="btn btn-primary">Submit Order</button>
+      </div>
+    </form>
+
+    <p th:text="${msg}" class="text-success mt-3 text-center"></p>
+  </div>
+
+</body>
+</html>

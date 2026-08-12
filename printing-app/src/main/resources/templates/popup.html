@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Redirecting...</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+  <style>
+    body {
+      background-color: #f0f4f7;
+      font-family: 'Segoe UI', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .fallback-box {
+      background: #fff;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+      text-align: center;
+      max-width: 400px;
+    }
+
+    .fallback-box h1 {
+      font-size: 1.5rem;
+      color: #007c91;
+    }
+
+    .fallback-box p {
+      color: #555;
+      margin-top: 10px;
+    }
+
+    .btn-primary-custom {
+      background-color: #007c91;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 6px;
+      color: white;
+      font-weight: 500;
+      margin-top: 20px;
+    }
+
+    .btn-primary-custom:hover {
+      background-color: #005f6b;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="fallback-box" id="fallback">
+    <h1>Please Login to Make an Order</h1>
+    <p>If you're not redirected automatically, click the button below.</p>
+    <a href="/login1" class="btn btn-primary-custom">Go to Login</a>
+  </div>
+
+  <script>
+    alert("Please Login to make Order.");
+    window.location.href = "/login1";
+  </script>
+
+</body>
+</html>

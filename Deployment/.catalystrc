@@ -1,0 +1,30 @@
+{
+  "defaults": {
+    "project": 1,
+    "env": 1
+  },
+  "actives": {
+    "project": 1,
+    "env": 1
+  },
+  "projects": [
+    {
+      "idx": 1,
+      "id": "18664000000010092",
+      "name": "Print-Now",
+      "domain": {
+        "id": "50029060437",
+        "name": "print-now-60043272919.development"
+      },
+      "timezone": "Asia/Kolkata",
+      "env": [
+        {
+          "idx": 1,
+          "id": "60043272919",
+          "name": "Development",
+          "type": 3
+        }
+      ]
+    }
+  ]
+}

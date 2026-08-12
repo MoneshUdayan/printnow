@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>PrintNow - Home</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+  <style>
+    body {
+      background-color: #f4f6f8;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #e0f7fa, #ffffff);
+      padding: 100px 20px;
+      border-radius: 12px;
+      text-align: center;
+      margin-top: 60px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+    }
+
+    .hero h1 {
+      font-size: 3rem;
+      font-weight: 700;
+      color: #00acc1;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      color: #555;
+      margin-top: 15px;
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .btn-order {
+      background-color: #00acc1;
+      color: white;
+      border-radius: 50px;
+      padding: 12px 30px;
+      font-size: 1.1rem;
+      margin-top: 30px;
+      transition: background-color 0.3s ease;
+      text-decoration: none;
+    }
+
+    .btn-order:hover {
+      background-color: #008ba3;
+    }
+
+    .how-it-works {
+      padding: 60px 20px;
+      background-color: #fff;
+      text-align: center;
+    }
+
+    .how-it-works h3 {
+      margin-bottom: 40px;
+      font-weight: bold;
+      color: #333;
+    }
+
+    .card {
+      border: none;
+      border-radius: 10px;
+    }
+
+    .card-title {
+      color: #00acc1;
+      font-weight: 600;
+    }
+
+    @media (max-width: 768px) {
+      .hero {
+        padding: 70px 15px;
+      }
+
+      .hero h1 {
+        font-size: 2.4rem;
+      }
+
+      .hero p {
+        font-size: 1.1rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Navbar -->
+  <div th:replace="fragments/navbar1 :: navbar1"></div>
+
+  <!-- Hero Section -->
+  <div class="container">
+    <div class="hero">
+      <h1>Welcome to PrintNow</h1>
+      <p th:if="${session.loggedInUser != null and session.loggedInUser.role == 'admin'}" 
+         style="color: #007c91; font-weight: 600; margin-bottom: 20px;">
+        <i class="fas fa-crown"></i> Admin Dashboard - You have full access to all features
+      </p>
+      <p>Your on-demand printing partner. Upload your files, choose print options, and we'll deliver to your doorstep.</p>
+      <a href="/Order" class="btn btn-order">Order Now</a>
+      
+      <!-- Admin Quick Actions -->
+      <div th:if="${session.loggedInUser != null and session.loggedInUser.role == 'admin'}" 
+           style="margin-top: 30px;">
+        <a href="/admin/user-orders" class="btn btn-outline-primary me-3">
+          <i class="fas fa-tachometer-alt"></i> View All Orders
+        </a>
+        
+      </div>
+    </div>
+  </div>
+
+  <!-- How It Works -->
+  <div class="how-it-works mt-5">
+    <h3>How It Works</h3>
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="card p-4 shadow-sm h-100">
+            <div class="card-body">
+              <h5 class="card-title">1. Upload Files</h5>
+              <p class="card-text">Choose your documents and upload them using our simple interface.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card p-4 shadow-sm h-100">
+            <div class="card-body">
+              <h5 class="card-title">2. Select Options</h5>
+              <p class="card-text">Pick your paper type, color, size, and binding preferences.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card p-4 shadow-sm h-100">
+            <div class="card-body">
+              <h5 class="card-title">3. Get it Delivered</h5>
+              <p class="card-text">We'll print your order and deliver it straight to your doorstep.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+ 
+           
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap Bundle JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "functions": {
+    "targets": [
+      "printNowSpringBoot"
+    ],
+    "ignore": [
+      ".output"
+    ],
+    "source": "functions"
+  }
+}

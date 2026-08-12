@@ -1,0 +1,10 @@
+{
+  "project_id": "your_project_id",
+  "function": {
+    "runtimes": {
+      "java": {
+        "main_class": "com.example.printing.controller.PrintNow"
+      }
+    }
+  }
+}

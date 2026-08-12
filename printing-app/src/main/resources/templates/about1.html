@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>About PrintNow</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+
+  <style>
+    body {
+      background-color: #f8f9fa;
+      color: #333;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    .hero-section {
+      background: linear-gradient(135deg, #00c8dc, #007c91);
+      padding: 80px 20px;
+      text-align: center;
+      color: #fff;
+      border-bottom-left-radius: 50px;
+      border-bottom-right-radius: 50px;
+    }
+
+    .hero-section h1 {
+      font-size: 3rem;
+      font-weight: bold;
+    }
+
+    .hero-section p {
+      font-size: 1.2rem;
+      margin-top: 10px;
+    }
+
+    .info-section {
+      padding: 60px 20px;
+    }
+
+    .info-box {
+      background-color: #ffffff;
+      border-radius: 15px;
+      padding: 30px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .info-box:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+    }
+
+    .info-icon {
+      font-size: 2rem;
+      color: #00c8dc;
+      margin-bottom: 15px;
+    }
+
+    .info-title {
+      font-size: 1.2rem;
+      font-weight: bold;
+      margin-bottom: 10px;
+      color: #007c91;
+    }
+
+    .info-text {
+      font-size: 0.95rem;
+      color: #555;
+    }
+
+    a {
+      color: #00c8dc;
+      text-decoration: none;
+    }
+
+    a:hover {
+      color: #007c91;
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navbar -->
+  <div th:replace="fragments/navbar1 :: navbar1"></div>
+
+  <!-- Hero Banner -->
+  <section class="hero-section">
+    <h1>Who We Are</h1>
+    <p>At PrintNow, we redefine how you print — fast, local, and reliable.</p>
+  </section>
+
+  <!-- Info Features -->
+  <section class="info-section">
+    <div class="container">
+      <div class="row g-4 text-center">
+
+        <div class="col-md-4">
+          <div class="info-box h-100">
+            <div class="info-icon"><i class="bi bi-lightning-fill"></i></div>
+            <div class="info-title">Fast & Efficient</div>
+            <div class="info-text">Optimized systems for rapid printing — with instant order processing for Chennai.</div>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="info-box h-100">
+            <div class="info-icon"><i class="bi bi-globe2"></i></div>
+            <div class="info-title">Smart Location Logic</div>
+            <div class="info-text">Automatically detects your city to enable or restrict delivery options accurately.</div>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="info-box h-100">
+            <div class="info-icon"><i class="bi bi-star-fill"></i></div>
+            <div class="info-title">Customer Rated</div>
+            <div class="info-text">Loved by students, professionals, and businesses alike — with a 5-star track record.</div>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="info-box h-100">
+            <div class="info-icon"><i class="bi bi-heart-pulse-fill"></i></div>
+            <div class="info-title">User-First Design</div>
+            <div class="info-text">We believe in simplicity — print a document in just a few intuitive steps.</div>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="info-box h-100">
+            <div class="info-icon"><i class="bi bi-lock-fill"></i></div>
+            <div class="info-title">Privacy First</div>
+            <div class="info-text">Every document is encrypted and deleted post-delivery for maximum security.</div>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="info-box h-100">
+            <div class="info-icon"><i class="bi bi-telephone-fill"></i></div>
+            <div class="info-title">Support Always</div>
+            <div class="info-text">Need help? <a th:href="@{/contact1}">Contact us</a> or chat directly from your dashboard.</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

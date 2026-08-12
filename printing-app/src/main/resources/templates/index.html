@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>PrintNow - Home</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+
+  <style>
+    body {
+      background-color: #fdfdfd;
+      font-family: 'Segoe UI', sans-serif;
+      color: #333;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #00c8dc, #007c91);
+      color: white;
+      padding: 100px 20px;
+      text-align: center;
+      border-bottom-left-radius: 50px;
+      border-bottom-right-radius: 50px;
+    }
+
+    .hero h1 {
+      font-size: 3.5rem;
+      font-weight: bold;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .hero .btn {
+      margin-top: 30px;
+    }
+
+    .features,
+    .how-it-works {
+      padding: 80px 0;
+    }
+
+    .feature-box {
+      background-color: #fff;
+      border-radius: 20px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+      padding: 40px 30px;
+      transition: all 0.3s ease;
+      height: 100%;
+    }
+
+    .feature-box:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 25px rgba(0, 0, 0, 0.1);
+    }
+
+    .feature-icon {
+      font-size: 2.5rem;
+      color: #00c8dc;
+      margin-bottom: 20px;
+    }
+
+    .section-title {
+      color: #007c91;
+      font-weight: bold;
+    }
+
+    .feature-heading {
+      color: #007c91;
+      font-weight: 600;
+    }
+
+    .disabled {
+      pointer-events: none;
+      opacity: 0.6;
+    }
+
+    .alert-custom {
+      position: fixed;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 1050;
+      max-width: 600px;
+      width: 90%;
+    }
+
+    footer {
+      background-color: #f8f9fa;
+      padding: 30px 0;
+      text-align: center;
+      margin-top: 50px;
+    }
+  </style>
+
+  <script>
+    function initLocationCheck() {
+      console.log("🛰️ initLocationCheck called");
+      if (!navigator.geolocation) {
+        showLocationNotice("Geolocation not supported in this browser.");
+        disableOrderLink();
+        loadNavbar("navbar");
+        return;
+      }
+
+      navigator.geolocation.getCurrentPosition(success, fail);
+    }
+
+    function success(pos) {
+      console.log("✅ Got location:", pos);
+      hideLocationNotice();
+
+      fetch(`/check-location?lat=${pos.coords.latitude}&lon=${pos.coords.longitude}`)
+        .then(res => res.json())
+        .then(data => {
+          console.log("📦 Location check response:", data);
+          if (data.allowed) {
+            loadNavbar("navbar1");
+          } else {
+            showLocationNotice("You're outside Chennai. Ordering is disabled.");
+            disableOrderLink();
+            loadNavbar("navbar");
+          }
+        }).catch((e) => {
+          console.error("❌ Location check failed:", e);
+          showLocationNotice("Could not verify your location.");
+          loadNavbar("navbar");
+        });
+    }
+
+    function fail(error) {
+      console.warn("⚠️ Location error:", error);
+      if (error.code === 1) {
+        showLocationNotice("Location access denied. Please allow location.");
+      } else if (error.code === 2 || error.code === 3) {
+        showLocationNotice("Location unavailable. Turn on GPS or check internet.");
+      } else {
+        showLocationNotice("Unable to access location.");
+      }
+      disableOrderLink();
+      loadNavbar("navbar");
+    }
+
+    function showLocationNotice(message) {
+      console.log("📢 Showing location notice:", message);
+      document.getElementById("location-message").textContent = message;
+      document.getElementById("location-notice").style.display = "block";
+    }
+
+    function hideLocationNotice() {
+      document.getElementById("location-notice").style.display = "none";
+    }
+
+    function disableOrderLink() {
+      const link = document.getElementById("order-link");
+      if (link) {
+        link.classList.add("disabled");
+        link.setAttribute("title", "Ordering is only available within Chennai.");
+        link.addEventListener('click', function (e) { e.preventDefault(); });
+      }
+    }
+
+    function loadNavbar(name) {
+      console.log("🔧 Loading navbar:", name);
+      fetch(`/fragments/${name}.html`)
+        .then(res => res.text())
+        .then(html => {
+          document.getElementById("navbar-container").innerHTML = html;
+        }).catch(() => {
+          console.error("Failed to load navbar.");
+        });
+    }
+
+    window.retryLocation = initLocationCheck;
+
+    window.showHelp = function () {
+      alert("To enable location:\n\n👉 In Chrome: Click the lock icon next to the URL, then allow Location.\n👉 In mobile: Go to Settings > Location > Enable for browser.\n\nAfter enabling, click 'Try Again'.");
+    };
+
+    window.onload = function () {
+      console.log("🌐 Page loaded. Starting location check...");
+      initLocationCheck();
+    };
+  </script>
+
+</head>
+
+<body>
+
+  <!-- Navbar Container -->
+  <div id="navbar-container">
+    <p class="text-center text-muted mt-3">Loading navigation...</p>
+  </div>
+  <!-- Location Warning + Turn On Button -->
+  <div id="location-notice" class="alert alert-warning alert-dismissible fade show alert-custom text-center" role="alert" style="display: none;">
+    <strong>Location Required:</strong> <span id="location-message"></span>
+    <br>
+    <button class="btn btn-sm btn-primary mt-2" onclick="retryLocation()">Try Again</button>
+    <button class="btn btn-sm btn-secondary mt-2 ms-2" onclick="showHelp()">How to Enable</button>
+    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+  </div>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container">
+      <h1>Welcome to PrintNow</h1>
+      <p>Your on-demand printing partner. Upload, customize, and get prints delivered to your door.</p>
+      
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="features">
+    <div class="container">
+      <h2 class="text-center mb-5 section-title">Features</h2>
+      <div class="row text-center g-5">
+        <div class="col-md-4">
+          <div class="feature-box">
+            <div class="feature-icon"><i class="bi bi-file-earmark-arrow-up-fill"></i></div>
+            <h5 class="feature-heading">Quick Upload</h5>
+            <p>Upload PDFs, images, or documents directly from your device.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="feature-box">
+            <div class="feature-icon"><i class="bi bi-sliders"></i></div>
+            <h5 class="feature-heading">Custom Options</h5>
+            <p>Choose paper type, binding, color, and other preferences to suit your needs.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="feature-box">
+            <div class="feature-icon"><i class="bi bi-truck"></i></div>
+            <h5 class="feature-heading">Fast Delivery</h5>
+            <p>Same-day delivery available across Chennai city limits with real-time tracking.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works Section -->
+  <section class="how-it-works bg-light">
+    <div class="container">
+      <h2 class="text-center mb-5 section-title">How It Works</h2>
+      <div class="row text-center g-4">
+        <div class="col-md-3">
+          <div class="feature-box">
+            <div class="feature-icon"><i class="bi bi-upload"></i></div>
+            <h5 class="feature-heading">1. Upload</h5>
+            <p>Select the files you want to print.</p>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="feature-box">
+            <div class="feature-icon"><i class="bi bi-pencil-square"></i></div>
+            <h5 class="feature-heading">2. Customize</h5>
+            <p>Set your print preferences easily.</p>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="feature-box">
+            <div class="feature-icon"><i class="bi bi-check2-circle"></i></div>
+            <h5 class="feature-heading">3. Confirm</h5>
+            <p>Review and confirm your order.</p>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="feature-box">
+            <div class="feature-icon"><i class="bi bi-box-seam"></i></div>
+            <h5 class="feature-heading">4. Deliver</h5>
+            <p>We’ll print and deliver right to your door.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <p>&copy; 2025 PrintNow. All rights reserved.</p>
+      <p class="small text-muted">Made with ❤️ in Chennai</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

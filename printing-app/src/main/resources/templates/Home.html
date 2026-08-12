@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>PrintNow - Home</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+
+  <style>
+    body {
+      background-color: #fdfdfd;
+      color: #333;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    .hero {
+      padding: 100px 20px 60px 20px;
+      text-align: center;
+      background-color: #e9f9fc;
+      border-radius: 10px;
+    }
+
+    .hero h1 {
+      font-size: 3rem;
+      font-weight: 700;
+      color: #00c8dc;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      color: #555;
+      margin-top: 15px;
+    }
+
+    .btn-primary {
+      background-color: #00c8dc;
+      border: none;
+    }
+
+    .btn-primary:hover {
+      background-color: #00aabb;
+    }
+
+    .how-it-works {
+      padding: 60px 20px;
+      background-color: #fff;
+      text-align: center;
+    }
+
+    .how-it-works h3 {
+      margin-bottom: 40px;
+      font-weight: bold;
+      color: #333;
+    }
+
+    .card {
+      border: none;
+      border-radius: 10px;
+    }
+
+    .card-title {
+      color: #00c8dc;
+      font-weight: 600;
+    }
+
+    .top-center-alert {
+      position: fixed;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 1050;
+      width: 90%;
+      max-width: 600px;
+    }
+  </style>
+
+  <script>
+    window.onload = function () {
+      showNotice();
+    };
+
+    function showNotice() {
+      showAlert("Location access denied. Turn on location to order");
+      disableOrderLink();
+    }
+
+    function showAlert(message) {
+      const alertBox = document.createElement("div");
+      alertBox.className = "alert alert-warning alert-dismissible fade show top-center-alert text-center";
+      alertBox.role = "alert";
+      alertBox.innerHTML = `
+        <strong>Notice:</strong> ${message}
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+      `;
+      document.body.appendChild(alertBox);
+    }
+
+    function disableOrderLink() {
+      const link = document.getElementById("order-link");
+      if (link) {
+        link.classList.add("disabled");
+        link.setAttribute("title", "Ordering is only available within Chennai.");
+      }
+    }
+  </script>
+</head>
+
+<body>
+  <!-- Navbar -->
+  <div th:replace="fragments/navbar :: navbar"></div>
+
+  <!-- Main Content -->
+  <div class="container">
+    <!-- Hero Section -->
+    <div class="hero mt-4">
+      <h1>Welcome to PrintNow</h1>
+      <p>Your on-demand printing partner. Upload your files, choose print options, and we’ll deliver to your doorstep.</p>
+      <a href="#" id="order-link" class="btn btn-primary mt-4" title="Turn on the location to Order.">Order Now</a>
+    </div>
+
+    <!-- How It Works -->
+    <div class="how-it-works mt-5">
+      <h3>How It Works</h3>
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="card p-4 shadow-sm h-100">
+            <div class="card-body">
+              <h5 class="card-title">1. Upload Files</h5>
+              <p class="card-text">Choose your documents and upload them using our simple interface.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card p-4 shadow-sm h-100">
+            <div class="card-body">
+              <h5 class="card-title">2. Select Options</h5>
+              <p class="card-text">Pick your paper type, color, size, and binding preferences.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card p-4 shadow-sm h-100">
+            <div class="card-body">
+              <h5 class="card-title">3. Get it Delivered</h5>
+              <p class="card-text">We’ll print your order and deliver it straight to your doorstep.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap Bundle JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
